@@ -88,4 +88,12 @@ Open **Mods → Banjo-Tooie: ReCaged**. Restart after changing settings. The liv
 
 ---
 
-Unofficial fan parody using AI-generated portraits. No affiliation with or endorsement by Nicolas Cage, Rare, Nintendo or Microsoft. No ROM, game executable or soundtrack included.
+## Disclaimer
+
+**Banjo-Tooie ReCaged is a free, noncommercial fan parody.** We make no money from this mod. It uses AI-generated portraits of Nicolas Cage for comedic effect.
+
+We claim no rights to Nicolas Cage’s name, image, or likeness. We claim no ownership of the original game, its characters, artwork, music, logos, or trademarks. Those rights remain with their respective owners.
+
+This project is independent. Nicolas Cage, Rare, Nintendo, and Microsoft are not affiliated with it and have not sponsored or endorsed it.
+
+The download includes no ROM, game executable, or soundtrack. You’ll need your own copy of the game to play.
