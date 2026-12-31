@@ -1,39 +1,91 @@
-# Banjo-Tooie ReCaged
+<div align="center">
 
-**Tap F4 to switch between original and ReCaged graphics while playing.**
+# Banjo-Tooie · ReCaged
 
-Banjo gets the grin. Kazooie gets the scream. The scenery gets both, plus two more expressions. One mod now handles the character models and the texture pack.
+**Nicolas Cage returns as Banjo and Kazooie. This time he also plays the Isle o’ Hags.**
 
-**Private beta · v0.3.0 · Windows x64 · 57 MB**
+[**Download the Windows ZIP · v0.3.0 · 57 MB**](https://github.com/mcd77/Banjo-Tooie-ReCaged/releases/download/v0.3.0/Banjo-Tooie-ReCaged-v0.3.0-Windows.zip) · [Release notes](CHANGELOG.md) · [Checksums](SHA256SUMS.txt)
 
-## Installation
+![The original title screen on the left and a hillside covered in Cage portraits on the right](comparison.jpg)
 
-Set up [Banjo-Tooie: Recompiled](https://github.com/Vidanox/BanjoTooieRecompiled/releases) with your own US 1.0 ROM. Testing used version 1.0.2 of the port.
+<kbd>F4</kbd> **Original ⇄ ReCaged** · Same save, same scene, no restart.
 
-1. In the launcher, choose **Mods → Open Mods Folder**. Keep that folder open and close the game.
-2. Download **Banjo-Tooie-ReCaged-v0.3.0-Windows.zip** from [Releases](../../releases). Extract its contents directly into the mods folder. You should see `Banjo-Tooie-ReCaged.nrm` and `ReCagedLive.dll` side by side. Installing the NRM alone will fail.
-3. Run **Enable-F4.cmd** once with both games closed. It backs up the adjacent `graphics.json` before enabling developer shortcuts. For manual setup, set `"developer_mode": true` in that file instead. This also enables RT64's other developer shortcuts, including F1 for the inspector.
-4. Restart the launcher, enable **Banjo-Tooie: ReCaged** in Mods, and start playing. Tap **F4** with the game focused. The first press restores original graphics. Press again to bring back ReCaged. The game starts in ReCaged mode each session.
+</div>
 
-**Upgrading from an early build?** Close the game first. Move both `Tooie-Heads.nrm` and `Tooie-ReCaged.nrm` out of the mods folder. The combined mod replaces both. Running the old heads mod alongside it can cause conflicts. Keep a backup if you want to roll back. Replace any earlier copy of `Banjo-Tooie-ReCaged.nrm` too.
+The mod adds custom 3D heads for Banjo and Kazooie and four HD portraits across the world. It leaves your ROM unchanged.
 
-F4 controls all RT64 texture packs. Disable other visual mods for a clean comparison. Use the dedicated F4 key or Fn+F4 on media keyboards. Avoid Alt+F4, which closes the game. If F4 does nothing, check developer_mode with the game closed and restart. To undo setup, remove both mod files and restore your previous developer_mode value.
+## Before you install
 
-## Settings
+You’ll need **Windows x64**, your own **Banjo-Tooie US 1.0 ROM**, and [Banjo-Tooie: Recompiled v1.0.2](https://github.com/Vidanox/BanjoTooieRecompiled/releases/tag/v1.0.2). That’s the port version we tested. If you’re starting from scratch, extract `BanjoTooieRecompiled-windows-x64.zip` into its own folder, launch the port, select your ROM, and confirm the unmodded game starts.
 
-Change these in the mod menu and restart the game.
+> [!IMPORTANT]
+> Get **`Banjo-Tooie-ReCaged-v0.3.0-Windows.zip`** from the [release assets](https://github.com/mcd77/Banjo-Tooie-ReCaged/releases/tag/v0.3.0). GitHub’s **Source code** archives don’t include the playable mod. The ZIP includes a native Windows DLL that runs inside the game.
 
-- **Custom Cage heads** replaces the heads on supported Banjo and Kazooie models. Turn it off to keep the texture pack alone.
-- **HD textures** enables scenery and high-resolution face textures. Turn it off to keep the custom heads with their fallback textures.
+## Install in four steps
+
+1. **Find the right folder.** Open **Mods → Open Mods Folder** in the Banjo-Tooie launcher. Leave that folder open in Explorer and close both Banjo games and launchers.
+2. **Extract all four files** directly into that `mods` folder. If you’re upgrading, back up the old files outside `mods` first. Move both `Tooie-Heads.nrm` and `Tooie-ReCaged.nrm` out of the folder. The current mod combines both features. Replace any older copy of `Banjo-Tooie-ReCaged.nrm` and `ReCagedLive.dll` together.
+3. **Enable F4.** Double-click `Enable-F4.cmd` in `mods`. Look for **F4 enabled** or **F4 is already enabled**. This game has its own settings, so repeat setup even if you’ve installed the other ReCaged mod.
+4. **Start playing.** Reopen the launcher, go to **Mods**, enable **Banjo-Tooie: ReCaged**, and choose **Start Game**.
+
+Your folder should look like this. The game creates `graphics.json` **one level above** `mods`.
+
+```text
+Game settings folder
+├── graphics.json
+└── mods/
+    ├── Banjo-Tooie-ReCaged.nrm
+    ├── ReCagedLive.dll
+    ├── Enable-F4.cmd
+    └── INSTALL.txt
+```
+
+Keep the `.nrm` intact and the DLL beside it. Installing only the `.nrm` through the launcher or leaving the files inside an extra ZIP-named folder will break loading.
+
+<details>
+<summary><strong>What the setup script changes · Manual setup</strong></summary>
+
+The script backs up `graphics.json` before changing `developer_mode` to `true`. If it’s already enabled, the script leaves the file alone. This enables RT64’s other developer shortcuts too, including **F1** for the inspector.
+
+Prefer to skip the script? Close the games, back up `graphics.json`, open it in a text editor, and change `"developer_mode": false` to `"developer_mode": true`. Keep the existing comma if there is one. Save and relaunch.
+
+</details>
+
+## Try the switch
+
+Start a game with the default options. Find a spot where you can see Banjo and the scenery together.
+
+| Action | What you should see |
+| --- | --- |
+| Start the game | ReCaged heads and scenery on supported models |
+| Tap <kbd>F4</kbd> | Original heads and textures in the same scene |
+| Tap <kbd>F4</kbd> again | Cage returns |
+
+On some laptops use <kbd>Fn</kbd> + <kbd>F4</kbd>. **Alt + F4 closes the game.** F4 switches all RT64 texture packs, so disable other visual mods for a clean comparison.
+
+## Customize the mod
+
+Open **Mods → Banjo-Tooie: ReCaged**. Restart after changing settings. The live F4 switch works without a restart.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Custom Cage heads | On | Replaces Banjo’s and Kazooie’s heads on supported models. Turn this off for textures alone. |
+| HD textures | On | Loads scenery and high-resolution portraits. Turn this off to keep the heads with lower-resolution textures. |
 
 ## Troubleshooting
 
-If the mod is missing, confirm you installed the file for Banjo-Tooie and restart the launcher. If graphics look wrong, try disabling other texture and character mods. Tap F4 to compare in place. To unload the mod entirely, disable it and restart.
+| Problem | Fix |
+| --- | --- |
+| The mod is missing | Reopen **Open Mods Folder** from the correct game. Check the folder layout above, then restart the launcher. |
+| Missing DLL or load error | Extract the matching `.nrm` and `ReCagedLive.dll` from the same Windows ZIP. Check for duplicate versions. |
+| Setup can’t find `graphics.json` | Run the unmodded game once, close it, and check the parent of the launcher’s `mods` folder. |
+| F4 does nothing | Focus the game window, try Fn + F4, and verify `developer_mode` in this game’s settings with the game closed. Restart after editing. |
+| Only some graphics change | Check the head and HD settings above. Disable other character and texture mods. Some transformations retain their original geometry. |
 
-Some textures stretch on curved surfaces. Some models and transformations retain their original geometry. Testing covered startup and selected scenes. Full playthrough testing is still pending.
+**To uninstall**, disable ReCaged, close the game, and remove the mod’s `.nrm` and DLL. Remove the setup script and install notes if you no longer need them. Restore your previous `developer_mode` value if you changed it.
 
-Report issues with the game area, port version and steps to reproduce. Please leave ROMs and game files out of reports.
+**Found a bug?** [Open a report](https://github.com/mcd77/Banjo-Tooie-ReCaged/issues/new?template=bug.yml) with the area, port version, active mods, and steps to reproduce it. Please leave ROMs and game files out of reports. Testing covered selected scenes and live switching. A full playthrough is still pending.
 
-[Release notes](CHANGELOG.md) · [SHA-256 checksum](SHA256SUMS.txt)
+---
 
 Unofficial fan parody using AI-generated portraits. No affiliation with or endorsement by Nicolas Cage, Rare, Nintendo or Microsoft. No ROM, game executable or soundtrack included.
